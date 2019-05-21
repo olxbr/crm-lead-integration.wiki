@@ -31,5 +31,3 @@ if (secretKey !== SECRET_KEY) {
 ```
 
 Caso a chave não for a que enviamos, deverá retornar response statusCode 401, provavelmente a requisição não foi realizada pelo GrupoZap :D
-
-Qualquer problema fique a vontade para abrir uma [issue](https://github.com/grupozap/crm-lead-integration/issues).
