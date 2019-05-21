@@ -4,13 +4,15 @@ Lembrando que a Secret_Key é por CRM não é por cliente, ou seja, não deve se
 
 Supondo que já enviamos a `SECRET_KEY` `594F803B380A41396ED63DCA39503542`:
 
+NodeJS/Javascript
+
 - 1- Obter o header `Authorization`;
-```
+```javascript
 const authorization = req.headers.Authorization;
 // valor de authorization será `Basic dml2YXJlYWw6NTk0RjgwM0IzODBBNDEzOTZFRDYzRENBMzk1MDM1NDI=` 
 ```
 - 2 Ignore `Basic ` e decodifique somente o valor;
-```
+```javascript
 const base64 = authorization.split(' ')[1];
 // 'dml2YXJlYWw6NTk0RjgwM0IzODBBNDEzOTZFRDYzRENBMzk1MDM1NDI='
 
@@ -19,7 +21,7 @@ const value = new Buffer(base64, 'base64').toString('utf-8');
 
 ```
 - 3 Valide a SECRET_KEY;
-```
+```javascript
 // 'vivareal:594F803B380A41396ED63DCA39503542'
 const secretKey = value.split(':')[1];
 // 594F803B380A41396ED63DCA39503542
